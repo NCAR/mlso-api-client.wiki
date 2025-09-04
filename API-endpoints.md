@@ -86,11 +86,7 @@ would be:
 $ curl -sL "http://127.0.0.1:5000/v1/instruments/kcor/products" | python -m json.tool
 {
     "products": [
-        {
-            "description": "polarized brightness image",
-            "id": "pb",
-            "title": "pB"
-        },
+        {"description": "polarized brightness image", "id": "pb", "title": "pB"},
         {
             "description": "Normalized Radially Graded Filtered image",
             "id": "nrgf",
