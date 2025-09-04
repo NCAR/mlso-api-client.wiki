@@ -24,71 +24,135 @@ $ curl -s "http://api.mlso.ucar.edu/v1/about" | python -m json.tool
   "documentation": "https://mlso-api-client.readthedocs.io/en/latest/",
   "homepage": "https://www2.hao.ucar.edu/mlso",
   "support": "mlso_data_requests@ucar.edu",
-  "version":"1.0.0"
+  "version": "1.0.0"
 }
 ```
 
 
 ### `HTTP GET /instruments`
 
-Use this to list the available instruments. For example, JSON response for
+Use this to list the available instruments. For example, the JSON response for
 
 ```
-https://api.hao.ucar.edu/v1/instruments
+http://api.hao.ucar.edu/v1/instruments
 ```
 
 would be:
 
-``` JSON
+``` shell
+$ curl -s "http://api.hao.ucar.edu/v1/instruments" | python -m json.tool
 [
-  "ucomp",
-  "kcor"
+    "ucomp",
+    "kcor"
 ]
 ```
 
-The names listed are the "instrument IDs" that are used in other endpoints.
+The names listed are the "instrument IDs" that are used in other endpoints to identify instruments. Data from more instruments will be made available in the future.
 
 ### `HTTP GET /instruments/<instrument-id>`
 
 Tells you about the instrument corresponding to `instrument-id`. For example, the JSON response for
 
 ```
-https://api.hao.ucar.edu/v1/instruments/kcor
+http://api.hao.ucar.edu/v1/instruments/kcor
 ```
 
 would be:
 
-``` JSON
+``` shell
+$ curl -sL "http://api.hao.ucar.edu/v1/instruments/kcor" | python -m json.tool
 {
-  "dates": {
-    "end-date": "2025-03-24T21:04:20",
-    "start-date": "2013-09-30T18:57:54"
-  },
-  "doi": "https://doi.org/10.5065/D69G5JV8",
-  "landing-page":"https://www2.hao.ucar.edu/mlso/instruments/cosmo-k-coronagraph-k-cor",
-  "name":"COSMO K-Coronagraph (KCor)"
+    "dates": {
+        "end-date": "2025-03-24T21:04:20",
+        "start-date": "2013-09-30T18:57:54"
+    },
+    "doi": "https://doi.org/10.5065/D69G5JV8",
+    "landing-page": "https://www2.hao.ucar.edu/mlso/instruments/cosmo-k-coronagraph-k-cor",
+    "name": "COSMO K-Coronagraph (KCor)"
 }
 ```
 
 ### `HTTP GET /instruments/<instrument-id>/products`
 
-Tells you about the products of the instrument corresponding to `instrument-id`. For example, the JSON response for `https://api.hao.ucar.edu/v1/instruments/kcor/products` would be:
+Tells you about the products of the instrument corresponding to `instrument-id`. For example, the JSON response for
 
-``` JSON
-{ "products":[
-  {"description": "polarized brightness image", "id": "pb","title": "pB"},
-  {"description": "Normalized Radially Graded Filtered image", "id": "nrgf","title": "NRGF"},
-  {"description": "NRGF average image", "id": "nrgfavg", "title": "NRGF avg"},
-  {"description": "pB average image", "id": "pbavg", "title": "pB avg"},
-  {"description": "daily pB average image", "id": "pbextavg", "title": "pB ext avg"},
-  {"description": "NRGF extended average image", "id": "nrgfextavg", "title": "NRGF ext avg"},
-  {"description": "enhanced average image", "id": "pbavgenh", "title": "pB avg enh"},
-  {"description": "enhanced extended average image", "id": "pbextavgenh", "title": "pB ext avg enh"},
-  {"description": "NRGF enhanced average image", "id": "nrgfavgenh", "title": "NRGF avg enh"},
-  {"description": "NRGF enhanced extended average image", "id": "nrgfextavgenh", "title": "NRGF ext avg enh"},
-  {"description": "pB difference image", "id": "pbdiff", "title": "pB diff"},
-  {"description": "NRGF and difference image", "id": "nrgf+diff", "title": "NRGF + pB diff"}
-]}
+```
+http://api.hao.ucar.edu/v1/instruments/kcor/products
+```
+
+would be:
+
+``` shell
+$ curl -sL "http://127.0.0.1:5000/v1/instruments/kcor/products" | python -m json.tool
+{
+    "products": [
+        {
+            "description": "polarized brightness image",
+            "id": "pb",
+            "title": "pB"
+        },
+        {
+            "description": "Normalized Radially Graded Filtered image",
+            "id": "nrgf",
+            "title": "NRGF"
+        },
+        {
+            "description": "NRGF average image",
+            "id": "nrgfavg",
+            "title": "NRGF avg"
+        },
+        {
+            "description": "pB average image",
+            "id": "pbavg",
+            "title": "pB avg"
+        },
+        {
+            "description": "daily pB average image",
+            "id": "pbextavg",
+            "title": "pB ext avg"
+        },
+        {
+            "description": "NRGF extended average image",
+            "id": "nrgfextavg",
+            "title": "NRGF ext avg"
+        },
+        {
+            "description": "enhanced average image",
+            "id": "pbavgenh",
+            "title": "pB avg enh"
+        },
+        {
+            "description": "enhanced extended average image",
+            "id": "pbextavgenh",
+            "title": "pB ext avg enh"
+        },
+        {
+            "description": "NRGF enhanced average image",
+            "id": "nrgfavgenh",
+            "title": "NRGF avg enh"
+        },
+        {
+            "description": "NRGF enhanced extended average image",
+            "id": "nrgfextavgenh",
+            "title": "NRGF ext avg enh"
+        },
+        {
+            "description": "pB difference image",
+            "id": "pbdiff",
+            "title": "pB diff"
+        },
+        {
+            "description": "NRGF and difference image",
+            "id": "nrgf+diff",
+            "title": "NRGF + pB diff"
+        },
+        {
+            "description": "all products",
+            "id": "all",
+            "title": "All"
+        }
+    ]
+}
 ```
 
 ### `HTTP GET /instruments/<instrument-id>/products/<product-id>`
