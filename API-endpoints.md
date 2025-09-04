@@ -1,15 +1,15 @@
-The various endpoints are listed and discussed below. This is a work-in-progress.
+The endpoints for the MLSO data API are listed and discussed below.
 
-This assumes the MLSO data API will be hosted at:
+The MLSO data API will be hosted at:
 
 ```
-https://api.hao.ucar.edu/
+http://api.mlso.ucar.edu/
 ```
 
 There could potentially be multiple API versions, starting with "v1", but currently that is the only API version. So the base URL for any of the following endpoints would be:
 
 ```
-https://api.hao.ucar.edu/v1
+http://api.mlso.ucar.edu/v1
 ```
 
 ## API version v1
@@ -19,11 +19,12 @@ https://api.hao.ucar.edu/v1
 Basic information about the server can be found from the `about` endpoint:
 
 ``` JSON
+$ curl -s "http://api.mlso.ucar.edu/v1/about" | python -m json.tool
 {
-  "documentation": "https://mlsoapi.readthedocs.io/en/latest/",
+  "documentation": "https://mlso-api-client.readthedocs.io/en/latest/",
   "homepage": "https://www2.hao.ucar.edu/mlso",
   "support": "mlso_data_requests@ucar.edu",
-  "version": "0.2.0"
+  "version":"1.0.0"
 }
 ```
 
