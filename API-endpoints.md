@@ -173,7 +173,13 @@ Use the "url" field of the file results to download the given file. You must cal
 
 ### `HTTP GET /authenticate`
 
-Before downloading a file, you must authenticate with a valid username. If you haven't registered already, go to `https://registration.hao.ucar.edu` first to register your email address (username). For example, with `https://api.hao.ucar.edu/v1/authenticate?username=user@domain.com`, the JSON response for a registered username would be:
+Before downloading a file, you must authenticate with a valid username. If you haven't registered already, go to `https://registration.hao.ucar.edu` first to register your email address (username). Then call the `authenticate` endpoint, for example, with
+
+```
+http://api.hao.ucar.edu/v1/authenticate?username=user@domain.com
+```
+
+The JSON response for a registered username would be:
 
 ``` JSON
 {
@@ -195,9 +201,9 @@ The response contains a "session" cookie in the header that must be passed back 
 Set-Cookie: session=FrFClgPOPeNZVR-r44Yn5jVTILVZ-2cfWRh5ilsLbRQ; Expires=Fri, 25 Jul 2025 15:51:18 GMT; HttpOnly; Path=/
 ```
 
-And this is passed back in the download URL GET request with a cookie like:
+And you should pass back this cookie in the download URL GET request with a cookie in the header of the request like:
 
 ```
-Cookie: session=FrFClgPOPeNZVR-r44Yn5jVTILVZ-2cfWRh5ilsLbRQ; Expires=Fri, 25 Jul 2025 15:51:18 GMT; HttpOnly; Path=/
+Cookie: session=FrFClgPOPeNZVR-r44Yn5jVTILVZ-2cfWRh5ilsLbRQ
 ```
 
