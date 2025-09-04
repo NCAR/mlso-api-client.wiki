@@ -160,12 +160,12 @@ $ curl -sL "http://api.hao.ucar.edu/v1/instruments/kcor/products/pb?start-date=2
 
 | Parameter | Description |
 | --------- | ----------- |
-| `start-date` | Return only files after the "start-date". |
-| `end-date` | Return only files before the "end-date". |
+| `start‑date` | Return only files after the "start-date". |
+| `end‑date` | Return only files before the "end-date". |
 | `cr` | Return only files matching Carrington Rotation number "cr". |
 | `every` | Return only a single file for every time period matching "every". The recognized time periods are second, minute, hour, day, week, month, quarter, or year (optionally ending in "s"). This parameter is an integer followed by one of these time periods, e.g., `every=2hours`, `every=1day`, or `every=12hours`. |
-| `wave-region` | Return only files for the given wave region (UCoMP only). |
-| `obs-plan` | Return only files matching the given observing plan, e.g., "waves" or "synoptic" (UCoMP only). |
+| `wave‑region` | Return only files for the given wave region (UCoMP only). |
+| `obs‑plan` | Return only files matching the given observing plan, e.g., "waves" or "synoptic" (UCoMP only). |
 
 The valid date formats are: "%Y-%m-%dT%H:%M:%S" or "%Y-%m-%d", e.g., "2025-01-01T10:30:00" or "2025-01-01". All date/times are in UT.
 
