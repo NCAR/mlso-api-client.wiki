@@ -108,38 +108,64 @@ $ curl -sL "http://127.0.0.1:5000/v1/instruments/kcor/products" | python -m json
 Returns files of the instrument corresponding to `instrument-id` of product type corresponding to `product-id`. For example, the JSON response for
 
 ```
-https://api.hao.ucar.edu/v1/instruments/kcor/products/pb?start-date=2025-01-01
+http://api.hao.ucar.edu/v1/instruments/kcor/products/pb?start-date=2025-03-24T21:03:00&end-date=2025-03-24T21:04:00
 ```
 
 would be:
 
-``` JSON
+``` shell
+$ curl -sL "http://api.hao.ucar.edu/v1/instruments/kcor/products/pb?start-date=2025-03-24T21:03:00&end-date=2025-03-24T21:04:00" | python -m json.tool
 {
-  "end-date": "2025-03-24T21:04:20",
-  "files":[
-    {
-      "date-obs": "2025-03-22T18:19:50",
-      "filename": "20250322_181950_kcor_l2_pb.fts",
-      "url": "http://127.0.0.1:5000/v1/download?obsday_id=10135&instrument=kcor&filename=20250322_181950_kcor_l2_pb.fts"
-    },
-    {
-      "date-obs": "2025-03-22T18:20:06",
-      "filename": "20250322_182006_kcor_l2_pb.fts",
-      "url": "http://127.0.0.1:5000/v1/download?obsday_id=10135&instrument=kcor&filename=20250322_182006_kcor_l2_pb.fts"
-    },
-    // ...many other files...
-  ],
-  "instrument": "kcor",
-  "product": "pb",
-  "start-date": "2025-01-01"
+    "end-date": "2025-03-24T21:04:00",
+    "files": [
+        {
+            "date-obs": "2025-03-24T21:03:04",
+            "filename": "20250324_210304_kcor_l2_pb.fts",
+            "filesize": 0,
+            "instrument": "kcor",
+            "product": "pb",
+            "url": "http://127.0.0.1:5000/v1/download?obsday-id=10136&instrument=kcor&filename=20250324_210304_kcor_l2_pb.fts.gz"
+        },
+        {
+            "date-obs": "2025-03-24T21:03:19",
+            "filename": "20250324_210319_kcor_l2_pb.fts",
+            "filesize": 0,
+            "instrument": "kcor",
+            "product": "pb",
+            "url": "http://127.0.0.1:5000/v1/download?obsday-id=10136&instrument=kcor&filename=20250324_210319_kcor_l2_pb.fts.gz"
+        },
+        {
+            "date-obs": "2025-03-24T21:03:34",
+            "filename": "20250324_210334_kcor_l2_pb.fts",
+            "filesize": 0,
+            "instrument": "kcor",
+            "product": "pb",
+            "url": "http://127.0.0.1:5000/v1/download?obsday-id=10136&instrument=kcor&filename=20250324_210334_kcor_l2_pb.fts.gz"
+        },
+        {
+            "date-obs": "2025-03-24T21:03:50",
+            "filename": "20250324_210350_kcor_l2_pb.fts",
+            "filesize": 0,
+            "instrument": "kcor",
+            "product": "pb",
+            "url": "http://127.0.0.1:5000/v1/download?obsday-id=10136&instrument=kcor&filename=20250324_210350_kcor_l2_pb.fts.gz"
+        }
+    ],
+    "instrument": "kcor",
+    "product": "pb",
+    "start-date": "2025-03-24T21:03:00",
+    "total_filesize": 0
 }
 ```
 
 | Parameter | Description |
 | --------- | ----------- |
-| start-date | Return only files after the "start-date" |
-| end-date | Return only files before the "end-date" |
-| wave_region | Return only files for the given wave region (UCoMP only) | 
+| `start-date` | Return only files after the "start-date". |
+| `end-date` | Return only files before the "end-date". |
+| `cr` | Return only files matching Carrington Rotation number "cr". |
+| `every` | Return only a single file for every time period matching "every". The recognized time periods are second, minute, hour, day, week, month, quarter, or year (optionally ending in "s"). This parameter is an integer followed by one of these time periods, e.g., `every=2hours`, `every=1day`, or `every=12hours`. |
+| `wave-region` | Return only files for the given wave region (UCoMP only). |
+| `obs-plan` | Return only files matching the given observing plan, e.g., "waves" or "synoptic" (UCoMP only). |
 
 The valid date formats are: "%Y-%m-%dT%H:%M:%S" or "%Y-%m-%d", e.g., "2025-01-01T10:30:00" or "2025-01-01". All date/times are in UT.
 
