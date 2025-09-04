@@ -201,7 +201,7 @@ The response contains a "session" cookie in the header that must be passed back 
 Set-Cookie: session=FrFClgPOPeNZVR-r44Yn5jVTILVZ-2cfWRh5ilsLbRQ; Expires=Fri, 25 Jul 2025 15:51:18 GMT; HttpOnly; Path=/
 ```
 
-And you should pass back this cookie in the download URL GET request with a cookie in the header of the request like:
+And you should pass back this cookie in the download URL GET request with a line in the header of the request like:
 
 ```
 Cookie: session=FrFClgPOPeNZVR-r44Yn5jVTILVZ-2cfWRh5ilsLbRQ
