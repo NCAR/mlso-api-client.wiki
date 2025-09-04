@@ -18,7 +18,7 @@ http://api.mlso.ucar.edu/v1
 
 Basic information about the server can be found from the `about` endpoint:
 
-``` JSON
+``` shell
 $ curl -s "http://api.mlso.ucar.edu/v1/about" | python -m json.tool
 {
   "documentation": "https://mlso-api-client.readthedocs.io/en/latest/",
