@@ -87,66 +87,18 @@ $ curl -sL "http://127.0.0.1:5000/v1/instruments/kcor/products" | python -m json
 {
     "products": [
         {"description": "polarized brightness image", "id": "pb", "title": "pB"},
-        {
-            "description": "Normalized Radially Graded Filtered image",
-            "id": "nrgf",
-            "title": "NRGF"
-        },
-        {
-            "description": "NRGF average image",
-            "id": "nrgfavg",
-            "title": "NRGF avg"
-        },
-        {
-            "description": "pB average image",
-            "id": "pbavg",
-            "title": "pB avg"
-        },
-        {
-            "description": "daily pB average image",
-            "id": "pbextavg",
-            "title": "pB ext avg"
-        },
-        {
-            "description": "NRGF extended average image",
-            "id": "nrgfextavg",
-            "title": "NRGF ext avg"
-        },
-        {
-            "description": "enhanced average image",
-            "id": "pbavgenh",
-            "title": "pB avg enh"
-        },
-        {
-            "description": "enhanced extended average image",
-            "id": "pbextavgenh",
-            "title": "pB ext avg enh"
-        },
-        {
-            "description": "NRGF enhanced average image",
-            "id": "nrgfavgenh",
-            "title": "NRGF avg enh"
-        },
-        {
-            "description": "NRGF enhanced extended average image",
-            "id": "nrgfextavgenh",
-            "title": "NRGF ext avg enh"
-        },
-        {
-            "description": "pB difference image",
-            "id": "pbdiff",
-            "title": "pB diff"
-        },
-        {
-            "description": "NRGF and difference image",
-            "id": "nrgf+diff",
-            "title": "NRGF + pB diff"
-        },
-        {
-            "description": "all products",
-            "id": "all",
-            "title": "All"
-        }
+        {"description": "Normalized Radially Graded Filtered image", "id": "nrgf", "title": "NRGF"},
+        {"description": "NRGF average image", "id": "nrgfavg", "title": "NRGF avg"},
+        {"description": "pB average image", "id": "pbavg", "title": "pB avg"},
+        {"description": "daily pB average image", "id": "pbextavg", "title": "pB ext avg"},
+        {"description": "NRGF extended average image", "id": "nrgfextavg", "title": "NRGF ext avg"},
+        {"description": "enhanced average image", "id": "pbavgenh", "title": "pB avg enh"},
+        {"description": "enhanced extended average image", "id": "pbextavgenh", "title": "pB ext avg enh"},
+        {"description": "NRGF enhanced average image", "id": "nrgfavgenh", "title": "NRGF avg enh"},
+        {"description": "NRGF enhanced extended average image", "id": "nrgfextavgenh", "title": "NRGF ext avg enh"},
+        {"description": "pB difference image", "id": "pbdiff", "title": "pB diff"},
+        {"description": "NRGF and difference image", "id": "nrgf+diff", "title": "NRGF + pB diff"},
+        {"description": "all products", "id": "all", "title": "All"}
     ]
 }
 ```
