@@ -34,13 +34,13 @@ $ curl -s "http://api.mlso.ucar.edu/v1/about" | python -m json.tool
 Use this to list the available instruments. The result will be a JSON list of string identifiers for the available instruments. For example, the current JSON response for
 
 ```
-http://api.hao.ucar.edu/v1/instruments
+http://api.mlso.ucar.edu/v1/instruments
 ```
 
 is:
 
 ``` shell
-$ curl -s "http://api.hao.ucar.edu/v1/instruments" | python -m json.tool
+$ curl -s "http://api.mlso.ucar.edu/v1/instruments" | python -m json.tool
 [
     "ucomp",
     "kcor"
@@ -54,13 +54,13 @@ The names listed are the "instrument IDs" that are used in other endpoints to id
 This endpoint provides more information about the instrument corresponding to `instrument-id`. For example, the JSON response for
 
 ```
-http://api.hao.ucar.edu/v1/instruments/kcor
+http://api.mlso.ucar.edu/v1/instruments/kcor
 ```
 
 is:
 
 ``` shell
-$ curl -sL "http://api.hao.ucar.edu/v1/instruments/kcor" | python -m json.tool
+$ curl -sL "http://api.mlso.ucar.edu/v1/instruments/kcor" | python -m json.tool
 {
     "dates": {
         "end-date": "2025-03-24T21:04:20",
@@ -79,13 +79,13 @@ The `end-date` value will change as new data is collected.
 This endpoint returns the products of the instrument corresponding to `instrument-id`. For example, the JSON response for
 
 ```
-http://api.hao.ucar.edu/v1/instruments/kcor/products
+http://api.mlso.ucar.edu/v1/instruments/kcor/products
 ```
 
 is:
 
 ``` shell
-$ curl -sL "http://api.hao.ucar.edu/v1/instruments/kcor/products" | python -m json.tool
+$ curl -sL "http://api.mlso.ucar.edu/v1/instruments/kcor/products" | python -m json.tool
 {
     "products": [
         {"description": "polarized brightness image", "id": "pb", "title": "pB"},
@@ -110,7 +110,7 @@ $ curl -sL "http://api.hao.ucar.edu/v1/instruments/kcor/products" | python -m js
 This endpoint returns files of the instrument corresponding to `instrument-id` and of the product type corresponding to `product-id`. For example, the JSON response for
 
 ```
-http://api.hao.ucar.edu/v1/instruments/kcor/products/pb?start-date=2025-03-24T21:03:00&end-date=2025-03-24T21:04:00
+http://api.mlso.ucar.edu/v1/instruments/kcor/products/pb?start-date=2025-03-24T21:03:00&end-date=2025-03-24T21:04:00
 ```
 
 is:
